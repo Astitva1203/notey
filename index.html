@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>Notey — Minimal To-Do List</title>
+  <meta name="description" content="A clean, minimal to-do list app with dark mode, filtering, and local storage persistence." />
+  <meta name="keywords" content="todo, to-do list, task manager, productivity, notes" />
+  <meta name="author" content="Notey" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Google Fonts — Inter for a clean, modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================
+       App Shell
+       ============================================ -->
+  <div id="app" class="app">
+
+    <!-- ---- Header ---- -->
+    <header class="header">
+      <div class="header__brand">
+        <img src="logo.png" alt="Notey logo" class="header__logo" width="36" height="36" />
+        <h1 class="header__title">Notey</h1>
+      </div>
+
+      <!-- Theme toggle button -->
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ---- Task Input ---- -->
+    <section class="input-section" aria-label="Add a new task">
+      <form id="task-form" class="task-form" autocomplete="off">
+        <input
+          id="task-input"
+          class="task-form__input"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          aria-label="Task description"
+        />
+        <button id="add-btn" class="task-form__btn" type="submit" aria-label="Add task" title="Add task">
+          <!-- Plus icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ---- Toolbar: Filters + Counter ---- -->
+    <section class="toolbar" aria-label="Task filters and actions">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button class="filters__btn filters__btn--active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filters__btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+        <button class="filters__btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <div class="toolbar__actions">
+        <span id="task-counter" class="task-counter">0 tasks left</span>
+        <button id="clear-completed" class="clear-btn" title="Clear completed tasks">Clear completed</button>
+      </div>
+    </section>
+
+    <!-- ---- Task List ---- -->
+    <main>
+      <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+
+      <!-- Empty state illustration -->
+      <div id="empty-state" class="empty-state">
+        <svg class="empty-state__icon" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <p class="empty-state__text">No tasks yet — add one above!</p>
+      </div>
+    </main>
+
+    <!-- ---- Footer ---- -->
+    <footer class="footer">
+      <p>Built with ☕ &amp; vanilla JS &mdash; <a href="https://github.com" target="_blank" rel="noopener">View on GitHub</a></p>
+    </footer>
+  </div>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>

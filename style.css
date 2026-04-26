@@ -1,0 +1,557 @@
+/* ================================================
+   Notey — style.css
+   A clean, minimal to-do list design system.
+   Features: Light/Dark themes, smooth animations,
+   mobile-first responsive layout.
+   ================================================ */
+
+/* --------------- CSS Custom Properties --------------- */
+:root {
+  /* ---- Palette — Light theme ---- */
+  --clr-bg:           #f5f5f7;
+  --clr-surface:      #ffffff;
+  --clr-surface-alt:  #f0f0f3;
+  --clr-border:       #e0e0e5;
+  --clr-text:         #1d1d1f;
+  --clr-text-muted:   #86868b;
+  --clr-accent:       #5e5ce6;
+  --clr-accent-hover: #4b49c8;
+  --clr-accent-light: rgba(94, 92, 230, 0.10);
+  --clr-danger:       #ff453a;
+  --clr-danger-hover: #e53935;
+  --clr-success:      #30d158;
+  --clr-completed-bg: rgba(48, 209, 88, 0.06);
+
+  /* ---- Shadows ---- */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 14px rgba(0,0,0,0.08);
+  --shadow-lg:  0 8px 30px rgba(0,0,0,0.10);
+
+  /* ---- Radii ---- */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-full:50px;
+
+  /* ---- Typography ---- */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ---- Transitions ---- */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 180ms var(--ease-smooth);
+  --transition-normal: 300ms var(--ease-smooth);
+}
+
+/* ---- Dark theme overrides ---- */
+[data-theme="dark"] {
+  --clr-bg:           #111113;
+  --clr-surface:      #1c1c1e;
+  --clr-surface-alt:  #2c2c2e;
+  --clr-border:       #38383a;
+  --clr-text:         #f5f5f7;
+  --clr-text-muted:   #98989d;
+  --clr-accent:       #7d7aff;
+  --clr-accent-hover: #6b68e6;
+  --clr-accent-light: rgba(125, 122, 255, 0.12);
+  --clr-danger:       #ff6961;
+  --clr-danger-hover: #e55c55;
+  --clr-success:      #30d158;
+  --clr-completed-bg: rgba(48, 209, 88, 0.08);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.25);
+  --shadow-md:  0 4px 14px rgba(0,0,0,0.30);
+  --shadow-lg:  0 8px 30px rgba(0,0,0,0.35);
+}
+
+/* --------------- Reset & Base --------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.6;
+  transition: background var(--transition-normal), color var(--transition-normal);
+  min-height: 100vh;
+}
+
+ul { list-style: none; }
+a { color: var(--clr-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+/* --------------- App Container --------------- */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100vh;
+}
+
+/* --------------- Header --------------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.header__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--clr-accent), #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* -- Theme Toggle -- */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--clr-surface);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background: var(--clr-surface-alt);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.05);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Show/hide sun & moon icons based on theme */
+.theme-toggle__icon--sun  { display: none; }
+.theme-toggle__icon--moon { display: block; }
+
+[data-theme="dark"] .theme-toggle__icon--sun  { display: block; }
+[data-theme="dark"] .theme-toggle__icon--moon { display: none; }
+
+/* --------------- Task Input Section --------------- */
+.input-section {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+}
+
+.task-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 20px;
+  background: var(--clr-surface);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  border: 1.5px solid var(--clr-border);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.task-form:focus-within {
+  border-color: var(--clr-accent);
+  box-shadow: var(--shadow-md), 0 0 0 3px var(--clr-accent-light);
+}
+
+.task-form__input {
+  flex: 1;
+  font-size: 0.95rem;
+  padding: 10px 0;
+}
+
+.task-form__input::placeholder {
+  color: var(--clr-text-muted);
+}
+
+.task-form__btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  color: #ffffff;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.task-form__btn:hover {
+  background: var(--clr-accent-hover);
+  transform: scale(1.08);
+}
+
+.task-form__btn:active {
+  transform: scale(0.92);
+}
+
+/* --------------- Toolbar (Filters + Counter) --------------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  background: var(--clr-surface);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filters__btn {
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  color: var(--clr-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.filters__btn:hover {
+  color: var(--clr-text);
+  background: var(--clr-surface-alt);
+}
+
+.filters__btn--active {
+  background: var(--clr-accent);
+  color: #ffffff;
+}
+
+.filters__btn--active:hover {
+  background: var(--clr-accent-hover);
+  color: #ffffff;
+}
+
+.toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-counter {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  white-space: nowrap;
+}
+
+.clear-btn {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--clr-danger);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.clear-btn:hover {
+  background: rgba(255, 69, 58, 0.1);
+}
+
+.clear-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* --------------- Task List --------------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --------------- Task Item --------------- */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--clr-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--clr-border);
+  transition: transform var(--transition-fast),
+              box-shadow var(--transition-fast),
+              background var(--transition-fast),
+              opacity var(--transition-normal),
+              border-color var(--transition-fast);
+  /* Animation entrance */
+  animation: taskSlideIn 0.35s var(--ease-smooth) both;
+}
+
+.task-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* Completed state */
+.task-item--completed {
+  background: var(--clr-completed-bg);
+  border-color: var(--clr-success);
+}
+
+.task-item--completed .task-item__text {
+  text-decoration: line-through;
+  color: var(--clr-text-muted);
+}
+
+/* ---- Checkbox ---- */
+.task-item__checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--clr-border);
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.task-item__checkbox:hover {
+  border-color: var(--clr-accent);
+}
+
+.task-item__checkbox:checked {
+  background: var(--clr-success);
+  border-color: var(--clr-success);
+}
+
+.task-item__checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ---- Task Text ---- */
+.task-item__text {
+  flex: 1;
+  font-size: 0.93rem;
+  word-break: break-word;
+  transition: color var(--transition-fast);
+}
+
+/* ---- Edit Input (shown during editing) ---- */
+.task-item__edit-input {
+  flex: 1;
+  font-size: 0.93rem;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--clr-accent);
+  background: var(--clr-surface-alt);
+  color: var(--clr-text);
+  word-break: break-word;
+}
+
+/* ---- Action Buttons ---- */
+.task-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.task-item:hover .task-item__actions,
+.task-item:focus-within .task-item__actions {
+  opacity: 1;
+}
+
+/* On mobile, always show actions */
+@media (hover: none) {
+  .task-item__actions { opacity: 1; }
+}
+
+.task-item__btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  color: var(--clr-text-muted);
+}
+
+.task-item__btn:hover {
+  transform: scale(1.12);
+}
+
+.task-item__btn--edit:hover {
+  background: var(--clr-accent-light);
+  color: var(--clr-accent);
+}
+
+.task-item__btn--delete:hover {
+  background: rgba(255, 69, 58, 0.1);
+  color: var(--clr-danger);
+}
+
+.task-item__btn--save:hover {
+  background: rgba(48, 209, 88, 0.1);
+  color: var(--clr-success);
+}
+
+/* --------------- Empty State --------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 16px;
+  color: var(--clr-text-muted);
+  text-align: center;
+}
+
+.empty-state__icon {
+  opacity: 0.25;
+}
+
+.empty-state__text {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.empty-state--hidden {
+  display: none;
+}
+
+/* --------------- Footer --------------- */
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px 0 0;
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+}
+
+/* --------------- Animations --------------- */
+
+/* Task slides in from below with a fade */
+@keyframes taskSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Task removal animation class (applied via JS) */
+.task-item--removing {
+  animation: taskSlideOut 0.3s var(--ease-smooth) forwards;
+}
+
+@keyframes taskSlideOut {
+  to {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+}
+
+/* Subtle shake for empty input */
+.task-form--shake {
+  animation: shake 0.4s var(--ease-smooth);
+}
+
+@keyframes shake {
+  10%, 90%  { transform: translateX(-2px); }
+  20%, 80%  { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60%  { transform: translateX(4px); }
+}
+
+/* --------------- Responsive --------------- */
+@media (min-width: 480px) {
+  .app {
+    padding: 32px 24px 64px;
+  }
+}
+
+@media (min-width: 640px) {
+  .app {
+    padding: 40px 32px 72px;
+  }
+
+  .header__title {
+    font-size: 2rem;
+  }
+
+  .task-form__input {
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility — reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
